@@ -5,6 +5,7 @@ import type {
   UserSearchResponse,
 } from '../types';
 import { API_CONSTANTS, API_ERROR_TEXT } from './constants';
+import { ApiError } from './errors';
 
 async function request<T>(url: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(url, {
@@ -24,7 +25,7 @@ async function request<T>(url: string, signal?: AbortSignal): Promise<T> {
     } catch {
       // ignore JSON parse errors for non-JSON error bodies
     }
-    throw new Error(message);
+    throw new ApiError(message, response.status);
   }
 
   return (await response.json()) as T;

@@ -49,4 +49,38 @@ describe('useSearchQuery', () => {
     const mockedFetch = fetchMock as unknown as ReturnType<typeof vi.fn>;
     expect(String(mockedFetch.mock.calls[0]?.[0])).toContain('/search/users?');
   });
+
+  it('prefetches next page when more results exist', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('page=2')) {
+        return {
+          ok: true,
+          json: async () => ({ total_count: 25, items: [] }),
+        } as Response;
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          total_count: 25,
+          items: Array.from({ length: 10 }, (_, i) => ({ id: i + 1 })),
+        }),
+      } as Response;
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    const { result } = renderHook(() => useSearchQuery('repositories', 'react', 1), {
+      wrapper: wrapper(client),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    await waitFor(() => {
+      const calls = (fetchMock as unknown as ReturnType<typeof vi.fn>).mock.calls;
+      expect(calls.some((c) => String(c[0]).includes('page=2'))).toBe(true);
+    });
+  });
 });

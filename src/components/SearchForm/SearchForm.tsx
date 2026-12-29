@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { SearchMode } from '../../types';
 import { SEARCH_FORM_TEXT } from '../constants';
 import styles from './SearchForm.module.css';
@@ -10,7 +11,7 @@ interface Props {
   onSubmit: () => void;
 }
 
-export function SearchForm({
+export const SearchForm = memo(function SearchForm({
   mode,
   query,
   onModeChange,
@@ -49,6 +50,10 @@ export function SearchForm({
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={placeholder}
           aria-label={SEARCH_FORM_TEXT.searchAriaLabel}
+          name="search"
+          autoComplete="off"
+          spellCheck={false}
+          inputMode="search"
         />
       </label>
 
@@ -57,4 +62,4 @@ export function SearchForm({
       </button>
     </form>
   );
-}
+});

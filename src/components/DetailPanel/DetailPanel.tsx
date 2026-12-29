@@ -1,11 +1,20 @@
+import { lazy, Suspense } from 'react';
 import type { Detail, SearchMode } from '@/types';
 import { Panel } from '@/components/Panel/Panel';
 import { StatusMessage } from '@/components/StatusMessage/StatusMessage';
 import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
-import { RepoDetail } from '@/components/RepoDetail';
-import { UserDetail } from '@/components/UserDetail';
 import { DETAIL_PANEL_TEXT } from '@/components/constants';
 import styles from './DetailPanel.module.css';
+
+const RepoDetail = lazy(async () => {
+  const module = await import('@/components/RepoDetail');
+  return { default: module.RepoDetail };
+});
+
+const UserDetail = lazy(async () => {
+  const module = await import('@/components/UserDetail');
+  return { default: module.UserDetail };
+});
 
 interface Props {
   mode: SearchMode;
@@ -48,8 +57,10 @@ export function DetailPanel({ mode, data, isLoading, isError, error, onClose }: 
           {error?.message ?? DETAIL_PANEL_TEXT.unknownError}
         </StatusMessage>
       )}
-      {mode === 'repositories' && repoDetail && <RepoDetail data={repoDetail} />}
-      {mode === 'users' && userDetail && <UserDetail data={userDetail} />}
+      <Suspense fallback={<LoadingIndicator label={DETAIL_PANEL_TEXT.loading} />}>
+        {mode === 'repositories' && repoDetail && <RepoDetail data={repoDetail} />}
+        {mode === 'users' && userDetail && <UserDetail data={userDetail} />}
+      </Suspense>
     </Panel>
   );
 }

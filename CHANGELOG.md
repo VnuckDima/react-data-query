@@ -121,3 +121,39 @@ All notable changes for this task are documented here. Each entry includes what 
 
 ### Why
 - Avoid empty/blank-feeling states during slow requests and make loading status visible.
+## 2026-12-29 — Session 10 (Vite build optimization)
+
+### What
+- Optimized `vite.config.ts` build settings: explicit `es2020` target, esbuild minify, disabled sourcemaps, CSS code splitting, and manual vendor chunking (`react`, `@tanstack`, `zustand`).
+
+### Why
+- Produce smaller, cache-friendlier production bundles and parallel-loadable vendor chunks instead of a single large JS bundle.
+## 2026-12-29 — Session 11 (rerender/perf + SEO + Lighthouse-oriented fixes)
+
+### What
+- Reduced rerenders and interaction jank:
+  - Added `useTransition` for debounced search submit, mode switch, pagination, and selection updates.
+  - Added `useCallback`/`useMemo` for handlers and pagination labels.
+  - Memoized `SearchForm`, `SearchResults`, `ResultItem`, and `Pagination`.
+  - Lazy-loaded `DetailPanel` and lazy-loaded `RepoDetail`/`UserDetail` inside the panel (Suspense fallback spinner).
+- Improved perceived loading: kept spinner fallbacks for async UI chunks and data loading.
+- SEO/a11y metadata improvements in `index.html` (description, robots, theme-color, Open Graph/Twitter meta, API/avatar preconnect hints).
+- Added semantic labels for main/section regions in `App`.
+
+### Why
+- Keep input responsive while list/detail updates are processed (transitioned non-urgent updates).
+- Avoid unnecessary child rerenders in list/form/pagination.
+- Split detail UI into smaller async chunks to reduce initial work.
+- Improve baseline Lighthouse SEO/accessibility signals for a deployed SPA.
+## 2026-12-29 — Session 12 (TanStack Query caching/error handling)
+
+### What
+- Added `ApiError` + status-aware retry policy in query client (`shouldRetry`, retry delay) for retryable statuses (429/5xx/network) and no-retry for 403/404/422.
+- Centralized query defaults in `queryClient` (TTL-based `staleTime`/`gcTime`, `refetchOnReconnect`, online network mode).
+- Improved search query behavior: `keepPreviousData` for pagination and prefetch of next page when available.
+- Kept detail/search hooks on shared query defaults and stable query keys.
+- Added tests for error utility and search prefetch behavior.
+
+### Why
+- Make caching/retry behavior explicit and resilient for GitHub API limits/transient errors.
+- Reduce UI flicker during pagination and speed up next-page navigation via cache prefetch.

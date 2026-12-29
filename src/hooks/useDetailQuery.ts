@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { getRepository, getUser } from '../api/github';
-import { githubKeys } from '../api/queryKeys';
-import type { Detail, SearchMode } from '../types';
+import { getRepository, getUser } from '@/api/github';
+import { githubKeys } from '@/api/queryKeys';
+import type { Detail, SearchMode } from '@/types';
 import { DETAIL_QUERY_TEXT } from './constants';
 
 export function useDetailQuery(mode: SearchMode, id: string | null) {

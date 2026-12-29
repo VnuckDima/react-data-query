@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { SearchItem } from '@/types';
 import { SEARCH_RESULTS_TEXT } from '@/components/constants';
 import { ResultItem } from '@/components/ResultItem';
@@ -16,7 +17,11 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-export function SearchResults({ items, selectedId, onSelect }: Props) {
+export const SearchResults = memo(function SearchResults({
+  items,
+  selectedId,
+  onSelect,
+}: Props) {
   if (items.length === 0) {
     return <StatusMessage tone="muted">{SEARCH_RESULTS_TEXT.empty}</StatusMessage>;
   }
@@ -40,4 +45,4 @@ export function SearchResults({ items, selectedId, onSelect }: Props) {
       })}
     </ul>
   );
-}
+});

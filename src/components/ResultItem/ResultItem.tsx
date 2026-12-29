@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Avatar } from '../Avatar/Avatar';
 import styles from './ResultItem.module.css';
 
@@ -10,7 +11,7 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-export function ResultItem({
+export const ResultItem = memo(function ResultItem({
   id,
   avatarUrl,
   meta,
@@ -33,4 +34,4 @@ export function ResultItem({
       </div>
     </button>
   );
-}
+});

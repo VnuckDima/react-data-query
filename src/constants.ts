@@ -9,6 +9,7 @@ export const APP_TEXT = {
   totalSuffix: ' total',
   refreshingList: 'Refreshing list...',
   loadingResults: 'Loading results...',
+  loadingDetails: 'Loading details...',
   errorPrefix: 'Failed to load results: ',
   previous: 'Previous',
   next: 'Next',
@@ -21,4 +22,6 @@ export const APP_TEXT = {
 export const APP_CONFIG = {
   rootElementId: 'root',
   rootElementError: 'Root element not found',
+  mainLabel: 'GitHub search results',
+  searchSectionLabel: 'Search and results',
 } as const;

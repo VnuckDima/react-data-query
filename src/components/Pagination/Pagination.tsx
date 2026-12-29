@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { APP_TEXT } from '@/constants';
 import styles from './Pagination.module.css';
 
@@ -12,7 +13,7 @@ interface Props {
   onNext: () => void;
 }
 
-export function Pagination({
+export const Pagination = memo(function Pagination({
   page,
   totalPages,
   isDisabled,
@@ -33,4 +34,4 @@ export function Pagination({
       </button>
     </div>
   );
-}
+});
