@@ -1,4 +1,5 @@
-import type { PropsWithChildren, HTMLAttributes } from 'react';
+﻿import type { PropsWithChildren, HTMLAttributes } from 'react';
+import { Text } from '@/shared/ui';
 import styles from './StatusMessage.module.css';
 
 interface Props extends PropsWithChildren {
@@ -19,8 +20,8 @@ export function StatusMessage({ tone = 'default', role, children }: Props) {
   const className = tone === 'muted' ? toneClass : `${styles.status} ${toneClass}`.trim();
 
   return (
-    <p className={className} role={role}>
+    <Text as="p" className={className} role={role}>
       {children}
-    </p>
+    </Text>
   );
 }

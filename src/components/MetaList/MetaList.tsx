@@ -1,3 +1,4 @@
+﻿import { Box, Text } from '@/shared/ui';
 import styles from './MetaList.module.css';
 
 export interface MetaItem {
@@ -11,13 +12,17 @@ interface Props {
 
 export function MetaList({ items }: Props) {
   return (
-    <dl className={styles.meta}>
+    <Box as="dl" className={styles.meta}>
       {items.map((item) => (
-        <div key={item.label} className={styles.item}>
-          <dt className={styles.label}>{item.label}</dt>
-          <dd className={styles.value}>{item.value}</dd>
-        </div>
+        <Box key={item.label} className={styles.item}>
+          <Box as="dt" className={styles.label}>
+            {item.label}
+          </Box>
+          <Box as="dd" className={styles.value}>
+            <Text as="span">{item.value}</Text>
+          </Box>
+        </Box>
       ))}
-    </dl>
+    </Box>
   );
 }

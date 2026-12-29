@@ -4,7 +4,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './queryClient';
 import App from './App';
 import { APP_CONFIG } from './constants';
-import './index.css';
+import './app/styles/index.css';
 
 const rootElement = document.getElementById(APP_CONFIG.rootElementId);
 if (!rootElement) {

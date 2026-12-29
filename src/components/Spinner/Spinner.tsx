@@ -1,3 +1,4 @@
+﻿import { Text } from '@/shared/ui';
 import styles from './Spinner.module.css';
 
 interface Props {
@@ -11,5 +12,13 @@ export function Spinner({ size = 'md', label, className }: Props) {
     .filter(Boolean)
     .join(' ');
 
-  return <span className={classes} role="status" aria-label={label} aria-live="polite" />;
+  return (
+    <Text
+      as="span"
+      className={classes}
+      role="status"
+      aria-label={label}
+      aria-live="polite"
+    />
+  );
 }

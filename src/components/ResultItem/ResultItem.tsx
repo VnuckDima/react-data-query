@@ -1,5 +1,6 @@
-import { memo } from 'react';
+﻿import { memo } from 'react';
 import { Avatar } from '../Avatar/Avatar';
+import { Box, Button, Text } from '@/shared/ui';
 import styles from './ResultItem.module.css';
 
 interface Props {
@@ -20,18 +21,26 @@ export const ResultItem = memo(function ResultItem({
   onSelect,
 }: Props) {
   return (
-    <button
+    <Button
       type="button"
       className={`${styles.item} ${selected ? styles.selected : ''}`.trim()}
       onClick={() => onSelect(id)}
       aria-pressed={selected}
     >
       <Avatar src={avatarUrl} alt="" size="sm" />
-      <div className={styles.body}>
-        <span className={styles.title}>{id}</span>
-        <span className={styles.meta}>{meta}</span>
-        {description && <span className={styles.description}>{description}</span>}
-      </div>
-    </button>
+      <Box className={styles.body}>
+        <Text as="span" className={styles.title}>
+          {id}
+        </Text>
+        <Text as="span" className={styles.meta}>
+          {meta}
+        </Text>
+        {description && (
+          <Text as="span" className={styles.description}>
+            {description}
+          </Text>
+        )}
+      </Box>
+    </Button>
   );
 });

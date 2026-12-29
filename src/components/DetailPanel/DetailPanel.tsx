@@ -1,8 +1,9 @@
-import { lazy, Suspense } from 'react';
-import type { Detail, SearchMode } from '@/types';
+﻿import { lazy, Suspense } from 'react';
+import type { Detail, SearchMode } from '@/shared/types/github';
 import { Panel } from '@/components/Panel/Panel';
 import { StatusMessage } from '@/components/StatusMessage/StatusMessage';
 import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
+import { Box, Button, Heading } from '@/shared/ui';
 import { DETAIL_PANEL_TEXT } from '@/components/constants';
 import styles from './DetailPanel.module.css';
 
@@ -40,12 +41,14 @@ export function DetailPanel({ mode, data, isLoading, isError, error, onClose }: 
 
   return (
     <Panel as="aside" ariaLabel={DETAIL_PANEL_TEXT.ariaLabel} className={styles.panel}>
-      <div className={styles.header}>
-        <h2 className={styles.title}>{DETAIL_PANEL_TEXT.title}</h2>
-        <button type="button" className={styles.close} onClick={onClose}>
+      <Box className={styles.header}>
+        <Heading as="h2" className={styles.title}>
+          {DETAIL_PANEL_TEXT.title}
+        </Heading>
+        <Button type="button" className={styles.close} onClick={onClose}>
           {DETAIL_PANEL_TEXT.close}
-        </button>
-      </div>
+        </Button>
+      </Box>
 
       {showPlaceholder && (
         <StatusMessage tone="muted">{DETAIL_PANEL_TEXT.placeholder}</StatusMessage>

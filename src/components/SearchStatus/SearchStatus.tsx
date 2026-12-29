@@ -1,4 +1,5 @@
-import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
+﻿import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
+import { Box, Text } from '@/shared/ui';
 import styles from './SearchStatus.module.css';
 
 interface Props {
@@ -19,13 +20,13 @@ export function SearchStatus({
   refreshingLabel,
 }: Props) {
   return (
-    <div className={styles.row}>
-      <p className={styles.muted}>
+    <Box className={styles.row}>
+      <Text as="p" className={styles.muted}>
         {showingResultsFor}
-        <strong>{submittedQuery || emptyValue}</strong>
+        <Text as="strong">{submittedQuery || emptyValue}</Text>
         {totalText}
-      </p>
+      </Text>
       {isRefreshing && <LoadingIndicator label={refreshingLabel} compact />}
-    </div>
+    </Box>
   );
 }

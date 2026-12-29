@@ -1,6 +1,7 @@
-import { getAvatarDisplaySize, getAvatarRequestSize, withAvatarSize } from './constants';
+﻿import { getAvatarDisplaySize, getAvatarRequestSize, withAvatarSize } from './constants';
 import type { AvatarSize } from './constants';
 import styles from './Avatar.module.css';
+import { Image } from '@/shared/ui';
 
 interface Props {
   src: string;
@@ -14,7 +15,7 @@ export function Avatar({ src, alt, size = 'md' }: Props) {
   const requestSize = getAvatarRequestSize(size);
 
   return (
-    <img
+    <Image
       src={withAvatarSize(src, requestSize)}
       alt={alt}
       className={className}

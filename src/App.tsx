@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useTransition } from 'react';
+﻿import { useCallback, useEffect, useMemo, useTransition } from 'react';
 import { useIsFetching, useQueryClient } from '@tanstack/react-query';
 import { Header } from '@/components/Header/Header';
 import { Panel } from '@/components/Panel/Panel';
@@ -22,6 +22,7 @@ import { useSearchQuery } from '@/hooks/useSearchQuery';
 import { useAppStore } from '@/store/useAppStore';
 import { githubKeys } from '@/api/queryKeys';
 import type { SearchMode } from '@/types';
+import { Box, Text } from '@/shared/ui';
 import styles from './App.module.css';
 
 export default function App() {
@@ -123,11 +124,11 @@ export default function App() {
   const isRefreshing = search.isFetching && !search.isLoading;
 
   return (
-    <div className={styles.page}>
+    <Box className={styles.page}>
       <Header isBusy={isBusy} onRefresh={handleRefresh} />
 
-      <div className={styles.app}>
-        <main className={styles.layout} aria-label={APP_CONFIG.mainLabel}>
+      <Box className={styles.app}>
+        <Box as="main" className={styles.layout} aria-label={APP_CONFIG.mainLabel}>
           <Panel
             as="section"
             className={styles.searchPanel}
@@ -185,13 +186,13 @@ export default function App() {
             error={detail.error instanceof Error ? detail.error : null}
             onClose={handleClearSelection}
           />
-        </main>
+        </Box>
 
-        <footer className={styles.footer}>
-          <span>{APP_TEXT.footerSource}</span>
-          <span>{APP_TEXT.footerCache}</span>
-        </footer>
-      </div>
-    </div>
+        <Box as="footer" className={styles.footer}>
+          <Text as="span">{APP_TEXT.footerSource}</Text>
+          <Text as="span">{APP_TEXT.footerCache}</Text>
+        </Box>
+      </Box>
+    </Box>
   );
 }

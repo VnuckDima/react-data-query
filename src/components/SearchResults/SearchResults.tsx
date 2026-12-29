@@ -1,8 +1,9 @@
-import { memo } from 'react';
-import type { SearchItem } from '@/types';
-import { SEARCH_RESULTS_TEXT } from '@/components/constants';
+﻿import { memo } from 'react';
+import type { SearchItem } from '@/shared/types/github';
+import { SEARCH_RESULTS_TEXT } from '../constants';
 import { ResultItem } from '@/components/ResultItem';
 import { StatusMessage } from '@/components/StatusMessage/StatusMessage';
+import { Box } from '@/shared/ui';
 import {
   getSearchItemAvatarUrl,
   getSearchItemDescription,
@@ -27,11 +28,11 @@ export const SearchResults = memo(function SearchResults({
   }
 
   return (
-    <ul className={styles.list} aria-label={SEARCH_RESULTS_TEXT.listLabel}>
+    <Box as="ul" className={styles.list} aria-label={SEARCH_RESULTS_TEXT.listLabel}>
       {items.map((item) => {
         const id = getSearchItemId(item);
         return (
-          <li key={id}>
+          <Box as="li" key={id}>
             <ResultItem
               id={id}
               avatarUrl={getSearchItemAvatarUrl(item)}
@@ -40,9 +41,9 @@ export const SearchResults = memo(function SearchResults({
               selected={id === selectedId}
               onSelect={onSelect}
             />
-          </li>
+          </Box>
         );
       })}
-    </ul>
+    </Box>
   );
 });

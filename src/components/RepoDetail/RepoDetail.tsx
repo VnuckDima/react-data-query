@@ -1,7 +1,8 @@
-import type { RepoDetail as RepoDetailType } from '@/types';
+﻿import type { RepoDetail as RepoDetailType } from '@/types';
 import { DetailProfile } from '@/components/DetailProfile';
 import { MetaList } from '@/components/MetaList/MetaList';
 import { getRepoDetailViewModel } from './constants';
+import { Box } from '@/shared/ui';
 import styles from './RepoDetail.module.css';
 
 interface Props {
@@ -12,7 +13,7 @@ export function RepoDetail({ data }: Props) {
   const view = getRepoDetailViewModel(data);
 
   return (
-    <div className={styles.root}>
+    <Box className={styles.root}>
       <DetailProfile
         avatarUrl={view.avatarUrl}
         avatarAlt={view.avatarAlt}
@@ -23,6 +24,6 @@ export function RepoDetail({ data }: Props) {
       >
         <MetaList items={view.metaItems} />
       </DetailProfile>
-    </div>
+    </Box>
   );
 }

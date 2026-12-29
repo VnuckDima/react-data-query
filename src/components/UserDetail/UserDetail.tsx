@@ -1,7 +1,8 @@
-import type { UserDetail as UserDetailType } from '@/types';
+﻿import type { UserDetail as UserDetailType } from '@/types';
 import { DetailProfile } from '@/components/DetailProfile';
 import { MetaList } from '@/components/MetaList/MetaList';
 import { getUserDetailViewModel } from './constants';
+import { Box } from '@/shared/ui';
 import styles from './UserDetail.module.css';
 
 interface Props {
@@ -12,7 +13,7 @@ export function UserDetail({ data }: Props) {
   const view = getUserDetailViewModel(data);
 
   return (
-    <div className={styles.root}>
+    <Box className={styles.root}>
       <DetailProfile
         avatarUrl={view.avatarUrl}
         avatarAlt={view.avatarAlt}
@@ -23,6 +24,6 @@ export function UserDetail({ data }: Props) {
       >
         <MetaList items={view.metaItems} />
       </DetailProfile>
-    </div>
+    </Box>
   );
 }

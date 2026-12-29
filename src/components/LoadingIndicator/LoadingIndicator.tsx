@@ -1,4 +1,5 @@
-import { Spinner } from '@/components/Spinner';
+﻿import { Spinner } from '@/components/Spinner';
+import { Box, Text } from '@/shared/ui';
 import styles from './LoadingIndicator.module.css';
 
 interface Props {
@@ -10,9 +11,11 @@ export function LoadingIndicator({ label, compact = false }: Props) {
   const className = compact ? `${styles.row} ${styles.compact}` : styles.row;
 
   return (
-    <div className={className}>
+    <Box className={className}>
       <Spinner size={compact ? 'sm' : 'md'} label={label} />
-      <span className={styles.label}>{label}</span>
-    </div>
+      <Text as="span" className={styles.label}>
+        {label}
+      </Text>
+    </Box>
   );
 }
