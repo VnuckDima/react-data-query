@@ -1,0 +1,50 @@
+.form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #555;
+  min-width: 160px;
+  font-weight: 600;
+}
+
+.grow {
+  flex: 1;
+  min-width: 220px;
+}
+
+.submit {
+  background: #cb3837;
+  color: #fff;
+  border-color: #cb3837;
+  font-weight: 700;
+  min-width: 110px;
+  border-radius: 10px;
+}
+
+.submit:hover:not(:disabled) {
+  background: #ab2e2d;
+  border-color: #ab2e2d;
+}
+
+@media (max-width: 640px) {
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field,
+  .grow {
+    min-width: 0;
+  }
+}

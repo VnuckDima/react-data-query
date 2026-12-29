@@ -1,0 +1,28 @@
+.profile {
+  display: block;
+}
+
+.titleRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.muted {
+  color: #666;
+  margin: 0;
+}
+
+.description {
+  margin: 0 0 12px;
+  color: #444;
+  line-height: 1.5;
+}

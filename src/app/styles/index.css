@@ -1,0 +1,109 @@
+﻿:root {
+  --bg: #f7f7f7;
+  --panel: #ffffff;
+  --ink: #333333;
+  --muted: #666666;
+  --line: #e5e5e5;
+  --line-strong: #cccccc;
+  --accent: #cb3837;
+  --accent-dark: #ab2e2d;
+  --accent-ink: #ffffff;
+  --danger: #cb3837;
+  --radius: 10px;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+  font-size: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+a {
+  color: #cb3837;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  background: #f3f3f3;
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+  font-size: 0.9em;
+  border: 1px solid #ececec;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background-color: #fff;
+  min-height: 44px;
+}
+
+select {
+  padding-right: 42px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23555555' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 12px;
+}
+
+input::placeholder {
+  color: #8f8f8f;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid rgba(203, 56, 55, 0.2);
+  outline-offset: 1px;
+  border-color: #cb3837;
+}
+
+button {
+  font: inherit;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+  background: #fafafa;
+  border-color: #999;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+

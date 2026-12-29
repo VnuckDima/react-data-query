@@ -1,0 +1,1 @@
+export { DetailProfile } from './DetailProfile';

@@ -1,0 +1,1 @@
+﻿{"$schema":"https://app.kilo.ai/config.json","mcp":{"github":{"type":"local","command":["npx","-y","@modelcontextprotocol/server-github"],"enabled":true}}}

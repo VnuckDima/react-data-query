@@ -1,0 +1,16 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e5;
+  flex-wrap: wrap;
+}
+
+.pageInfo {
+  color: #666;
+  font-size: 14px;
+  min-width: 100px;
+  text-align: center;
+}

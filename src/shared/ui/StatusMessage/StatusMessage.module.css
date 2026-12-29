@@ -1,0 +1,21 @@
+﻿.status {
+  margin: 10px 0;
+}
+
+.error {
+  color: #a12626;
+  background: #fff5f5;
+  border: 1px solid #f0caca;
+  padding: 10px 12px;
+  border-radius: 0;
+}
+
+.subtle {
+  color: #666;
+  font-size: 13px;
+  margin: 0;
+}
+
+.muted {
+  color: #666;
+}
