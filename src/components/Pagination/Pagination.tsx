@@ -1,15 +1,13 @@
+import type { APP_TEXT } from '@/constants';
 import styles from './Pagination.module.css';
+
+type PaginationLabels = Pick<typeof APP_TEXT, 'previous' | 'next' | 'page' | 'of'>;
 
 interface Props {
   page: number;
   totalPages: number;
   isDisabled: boolean;
-  labels: {
-    previous: string;
-    next: string;
-    page: string;
-    of: string;
-  };
+  labels: PaginationLabels;
   onPrevious: () => void;
   onNext: () => void;
 }

@@ -68,3 +68,56 @@ All notable changes for this task are documented here. Each entry includes what 
 - Improve maintainability and reuse (DRY/KISS) by isolating UI responsibilities.
 - Make styling predictable and scoped per component via CSS modules.
 - Keep the codebase easier to extend (new views/states) without growing monolithic components.
+## 2026-12-29 — Session 5 (detail meta constants + import alias)
+
+### What
+- Moved repo/user detail meta item definitions out of JSX into per-component `constants.ts` factory functions (`getRepoMetaItems`, `getUserMetaItems`).
+- Added `@` import alias (`@ -> src`) in `vite.config.ts`, `vitest.config.ts`, and `tsconfig.app.json`.
+- Updated `RepoDetail` and `UserDetail` to use alias imports and constants-based meta config.
+
+### Why
+- Keep component rendering focused (KISS) and move data-shape config into constants (DRY/consistent folder pattern).
+- Alias imports reduce fragile relative paths and make refactors safer.
+## 2026-12-29 — Session 6 (detail view-model cleanup)
+
+### What
+- Moved detail presentation mapping (title/link/subtitle/description/avatar/meta) into per-component `constants.ts` as `getRepoDetailViewModel` / `getUserDetailViewModel`.
+- Simplified `RepoDetail` and `UserDetail` components to render view-model data only.
+- Centralized external-link props in `DetailProfile/constants.ts` and moved anchor rendering into `DetailProfile`.
+
+### Why
+- Keep components focused on rendering (KISS) and avoid repeated fallback/mapping logic in JSX (DRY).
+- Make detail field formatting/link behavior consistent and easier to change in one place.
+## 2026-12-29 — Session 7 (TypeScript utility types)
+
+### What
+- Added/used TypeScript utility types where appropriate:
+  - `Pick` / `Omit` for detail view-model typing (`DetailProfileViewModel`, repo/user view models).
+  - `Extract` / `Exclude` for narrowing `Detail` union in `DetailPanel`.
+  - `Omit` in store typing to derive state shape from actions+state contract.
+  - `Pick<typeof APP_TEXT, ...>` for `Pagination` labels type.
+  - `HTMLAttributes<HTMLParagraphElement>['role']` for `StatusMessage` role prop typing.
+- Reused shared `SearchResponse` type in `useSearchQuery` (removed duplicate local union).
+
+### Why
+- Reduce duplication and keep types derived from single sources of truth.
+- Make refactors safer by coupling view-model/prop types to existing contracts.
+## 2026-12-29 — Session 8 (avatar loading performance)
+
+### What
+- Optimized avatar images: added `decoding="async"`, explicit `width/height`, and smaller GitHub avatar request size via `?s=...`.
+- Added avatar sizing constants/helpers in `src/components/Avatar/constants.ts`.
+- Added `preconnect`/`dns-prefetch` for `avatars.githubusercontent.com` in `index.html`.
+
+### Why
+- Reduce image payload and layout shift for list/detail avatars.
+- Speed up avatar connection setup and improve perceived loading time during search/detail navigation.
+## 2026-12-29 — Session 9 (loading spinner)
+
+### What
+- Added reusable `Spinner` and `LoadingIndicator` components (with CSS modules).
+- Replaced plain loading text in search results and detail panel with spinner + label.
+- Replaced "Refreshing list..." text with compact spinner indicator.
+
+### Why
+- Avoid empty/blank-feeling states during slow requests and make loading status visible.

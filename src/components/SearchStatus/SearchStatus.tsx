@@ -1,4 +1,4 @@
-import { StatusMessage } from '../StatusMessage/StatusMessage';
+import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
 import styles from './SearchStatus.module.css';
 
 interface Props {
@@ -25,7 +25,7 @@ export function SearchStatus({
         <strong>{submittedQuery || emptyValue}</strong>
         {totalText}
       </p>
-      {isRefreshing && <StatusMessage tone="subtle">{refreshingLabel}</StatusMessage>}
+      {isRefreshing && <LoadingIndicator label={refreshingLabel} compact />}
     </div>
   );
 }

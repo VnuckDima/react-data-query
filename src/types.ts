@@ -1,5 +1,10 @@
 export type SearchMode = 'repositories' | 'users';
 
+export interface RepoOwner {
+  login: string;
+  avatar_url: string;
+}
+
 export interface RepoSummary {
   id: number;
   name: string;
@@ -8,10 +13,7 @@ export interface RepoSummary {
   description: string | null;
   stargazers_count: number;
   language: string | null;
-  owner: {
-    login: string;
-    avatar_url: string;
-  };
+  owner: RepoOwner;
 }
 
 export interface UserSummary {
@@ -32,6 +34,7 @@ export interface UserSearchResponse {
 }
 
 export type SearchItem = RepoSummary | UserSummary;
+export type SearchResponse = RepoSearchResponse | UserSearchResponse;
 
 export interface RepoDetail {
   id: number;
@@ -43,10 +46,7 @@ export interface RepoDetail {
   open_issues_count: number;
   language: string | null;
   html_url: string;
-  owner: {
-    login: string;
-    avatar_url: string;
-  };
+  owner: RepoOwner;
 }
 
 export interface UserDetail {

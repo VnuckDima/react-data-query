@@ -1,7 +1,7 @@
-import type { RepoDetail as RepoDetailType } from '../../types';
-import { DetailProfile } from '../DetailProfile';
-import { MetaList } from '../MetaList/MetaList';
-import { DETAIL_PANEL_TEXT } from '../constants';
+import type { RepoDetail as RepoDetailType } from '@/types';
+import { DetailProfile } from '@/components/DetailProfile';
+import { MetaList } from '@/components/MetaList/MetaList';
+import { getRepoDetailViewModel } from './constants';
 import styles from './RepoDetail.module.css';
 
 interface Props {
@@ -9,30 +9,19 @@ interface Props {
 }
 
 export function RepoDetail({ data }: Props) {
+  const view = getRepoDetailViewModel(data);
+
   return (
     <div className={styles.root}>
       <DetailProfile
-        avatarUrl={data.owner.avatar_url}
-        avatarAlt={`${data.owner.login} avatar`}
-        title={
-          <a href={data.html_url} target="_blank" rel="noreferrer">
-            {data.full_name}
-          </a>
-        }
-        subtitle={`${DETAIL_PANEL_TEXT.byPrefix}${data.owner.login}`}
-        description={data.description ?? DETAIL_PANEL_TEXT.noDescription}
+        avatarUrl={view.avatarUrl}
+        avatarAlt={view.avatarAlt}
+        title={view.title}
+        href={view.href}
+        subtitle={view.subtitle}
+        description={view.description}
       >
-        <MetaList
-          items={[
-            { label: DETAIL_PANEL_TEXT.stars, value: data.stargazers_count },
-            { label: DETAIL_PANEL_TEXT.forks, value: data.forks_count },
-            { label: DETAIL_PANEL_TEXT.openIssues, value: data.open_issues_count },
-            {
-              label: DETAIL_PANEL_TEXT.language,
-              value: data.language ?? DETAIL_PANEL_TEXT.noLanguage,
-            },
-          ]}
-        />
+        <MetaList items={view.metaItems} />
       </DetailProfile>
     </div>
   );

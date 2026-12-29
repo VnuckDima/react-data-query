@@ -1,19 +1,21 @@
 import { useEffect, useMemo } from 'react';
 import { useIsFetching, useQueryClient } from '@tanstack/react-query';
-import { DetailPanel } from './components/DetailPanel/DetailPanel';
-import { Header } from './components/Header/Header';
-import { Panel } from './components/Panel/Panel';
-import { Pagination } from './components/Pagination';
-import { SearchForm } from './components/SearchForm/SearchForm';
-import { SearchResults } from './components/SearchResults/SearchResults';
-import { SearchStatus } from './components/SearchStatus';
-import { StatusMessage } from './components/StatusMessage/StatusMessage';
-import { APP_TEXT, MAX_GITHUB_RESULTS, PER_PAGE, SEARCH_DEBOUNCE_MS } from './constants';
-import { useDebounce } from './hooks/useDebounce';
-import { useDetailQuery } from './hooks/useDetailQuery';
-import { useSearchQuery } from './hooks/useSearchQuery';
-import { useAppStore } from './store/useAppStore';
-import { githubKeys } from './api/queryKeys';
+import { DetailPanel } from '@/components/DetailPanel/DetailPanel';
+import { Header } from '@/components/Header/Header';
+import { Panel } from '@/components/Panel/Panel';
+import { Pagination } from '@/components/Pagination';
+import { SearchForm } from '@/components/SearchForm/SearchForm';
+import { SearchResults } from '@/components/SearchResults/SearchResults';
+import { SearchStatus } from '@/components/SearchStatus';
+import { StatusMessage } from '@/components/StatusMessage/StatusMessage';
+import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
+import { APP_TEXT, MAX_GITHUB_RESULTS, PER_PAGE, SEARCH_DEBOUNCE_MS } from '@/constants';
+import { useDebounce } from '@/hooks/useDebounce';
+import { useDetailQuery } from '@/hooks/useDetailQuery';
+import { useSearchQuery } from '@/hooks/useSearchQuery';
+import { useAppStore } from '@/store/useAppStore';
+import { githubKeys } from '@/api/queryKeys';
+import type { SearchMode } from '@/types';
 import styles from './App.module.css';
 
 export default function App() {
@@ -34,8 +36,12 @@ export default function App() {
 
   const debouncedQuery = useDebounce(query, SEARCH_DEBOUNCE_MS);
 
+  const handleDebouncedSubmit = (value: string) => {
+    submitSearch(value);
+  };
+
   useEffect(() => {
-    submitSearch(debouncedQuery);
+    handleDebouncedSubmit(debouncedQuery);
   }, [debouncedQuery, submitSearch]);
 
   const search = useSearchQuery(mode, submittedQuery, page);
@@ -52,6 +58,10 @@ export default function App() {
     void queryClient.invalidateQueries({ queryKey: githubKeys.all });
   };
 
+  const handleModeChange = (nextMode: SearchMode) => {
+    setMode(nextMode);
+  };
+
   const totalText = search.data
     ? `${APP_TEXT.totalSeparator}${totalCount.toLocaleString()}${APP_TEXT.totalSuffix}`
     : '';
@@ -65,7 +75,7 @@ export default function App() {
           <SearchForm
             mode={mode}
             query={query}
-            onModeChange={setMode}
+            onModeChange={handleModeChange}
             onQueryChange={setQuery}
             onSubmit={() => submitSearch(query)}
           />
@@ -79,7 +89,7 @@ export default function App() {
             refreshingLabel={APP_TEXT.refreshingList}
           />
 
-          {search.isLoading && <StatusMessage>{APP_TEXT.loadingResults}</StatusMessage>}
+          {search.isLoading && <LoadingIndicator label={APP_TEXT.loadingResults} />}
 
           {search.isError && (
             <StatusMessage tone="error" role="alert">

@@ -2,9 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { searchRepositories, searchUsers } from '../api/github';
 import { githubKeys } from '../api/queryKeys';
 import { PER_PAGE } from '../constants';
-import type { RepoSearchResponse, SearchMode, UserSearchResponse } from '../types';
-
-export type SearchResponse = RepoSearchResponse | UserSearchResponse;
+import type { SearchMode, SearchResponse } from '../types';
 
 export function useSearchQuery(mode: SearchMode, query: string, page: number) {
   const normalizedQuery = query.trim();

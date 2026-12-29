@@ -1,13 +1,8 @@
 import { create } from 'zustand';
-import type { SearchMode } from '../types';
+import type { SearchMode } from '@/types';
 import { STORE_DEFAULTS } from './constants';
 
-export interface AppState {
-  mode: SearchMode;
-  query: string;
-  submittedQuery: string;
-  page: number;
-  selectedId: string | null;
+interface AppActions {
   setMode: (mode: SearchMode) => void;
   setQuery: (query: string) => void;
   submitSearch: (value?: string) => void;
@@ -16,12 +11,22 @@ export interface AppState {
   clearSelection: () => void;
 }
 
-const initialState = {
+export interface AppState extends AppActions {
+  mode: SearchMode;
+  query: string;
+  submittedQuery: string;
+  page: number;
+  selectedId: string | null;
+}
+
+type AppStateValues = Omit<AppState, keyof AppActions>;
+
+const initialState: AppStateValues = {
   mode: STORE_DEFAULTS.mode,
   query: STORE_DEFAULTS.query,
   submittedQuery: STORE_DEFAULTS.query,
   page: STORE_DEFAULTS.page,
-  selectedId: null as string | null,
+  selectedId: null,
 };
 
 export const useAppStore = create<AppState>((set, get) => ({

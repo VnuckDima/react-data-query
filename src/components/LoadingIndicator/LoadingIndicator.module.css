@@ -1,0 +1,16 @@
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  color: var(--muted);
+}
+
+.compact {
+  margin: 0;
+  font-size: 13px;
+}
+
+.label {
+  line-height: 1.2;
+}
