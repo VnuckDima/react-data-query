@@ -3,12 +3,12 @@ import type { SearchItem } from '@/shared/types/github';
 import { SEARCH_RESULTS_TEXT } from '../constants';
 import { ResultItem } from '@/components/ResultItem';
 import { StatusMessage } from '@/components/StatusMessage/StatusMessage';
-import { Box } from '@/shared/ui';
+import { Box, Text } from '@/shared/ui';
 import {
   getSearchItemAvatarUrl,
   getSearchItemDescription,
   getSearchItemId,
-  getSearchItemMeta,
+  getSearchItemMetaText,
 } from './constants';
 import styles from './SearchResults.module.css';
 
@@ -31,12 +31,24 @@ export const SearchResults = memo(function SearchResults({
     <Box as="ul" className={styles.list} aria-label={SEARCH_RESULTS_TEXT.listLabel}>
       {items.map((item) => {
         const id = getSearchItemId(item);
+        const isRepository = 'full_name' in item;
         return (
           <Box as="li" key={id}>
             <ResultItem
               id={id}
               avatarUrl={getSearchItemAvatarUrl(item)}
-              meta={getSearchItemMeta(item)}
+              meta={
+                isRepository ? (
+                  <>
+                    <Text as="span" className={styles.star}>
+                      ★
+                    </Text>{' '}
+                    <Text as="span">{getSearchItemMetaText(item)}</Text>
+                  </>
+                ) : (
+                  getSearchItemMetaText(item)
+                )
+              }
               description={getSearchItemDescription(item)}
               selected={id === selectedId}
               onSelect={onSelect}

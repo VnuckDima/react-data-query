@@ -6,3 +6,9 @@
   flex-direction: column;
   min-height: 120px;
 }
+
+.star {
+  color: #f5b301;
+  font-size: 14px;
+  line-height: 1;
+}

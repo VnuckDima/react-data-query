@@ -1,4 +1,4 @@
-export const HEADER_TEXT = {
+﻿export const HEADER_TEXT = {
   eyebrow: 'TanStack Query + Zustand',
   title: 'GitHub Explorer',
   descriptionPrefix: 'Search GitHub repositories or users. Data is cached for ',
@@ -27,7 +27,7 @@ export const SEARCH_RESULTS_TEXT = {
   empty: 'No results.',
   listLabel: 'Search results',
   noLanguage: 'n/a',
-  separator: ' · ',
+  separator: ' В· ',
   star: '★ ',
 } as const;
 

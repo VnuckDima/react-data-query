@@ -1,2 +1,2 @@
 pnpm lint
-pnpm format:check
+pnpm format:check || (pnpm format && echo "Formatting fixed by oxfmt. Stage the changes and commit again." && exit 1)

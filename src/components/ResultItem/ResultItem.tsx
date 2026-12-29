@@ -1,4 +1,4 @@
-﻿import { memo } from 'react';
+﻿import { memo, type ReactNode } from 'react';
 import { Avatar } from '../Avatar/Avatar';
 import { Box, Button, Text } from '@/shared/ui';
 import styles from './ResultItem.module.css';
@@ -6,7 +6,7 @@ import styles from './ResultItem.module.css';
 interface Props {
   id: string;
   avatarUrl: string;
-  meta: string;
+  meta: ReactNode;
   description: string | null;
   selected: boolean;
   onSelect: (id: string) => void;

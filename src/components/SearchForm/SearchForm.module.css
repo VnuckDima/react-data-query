@@ -29,6 +29,7 @@
   border-color: #cb3837;
   font-weight: 700;
   min-width: 110px;
+  border-radius: 10px;
 }
 
 .submit:hover:not(:disabled) {
