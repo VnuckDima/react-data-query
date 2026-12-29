@@ -1,29 +1,95 @@
+.topBar {
+  background: #cb3837;
+  color: #fff;
+  border-bottom: 1px solid #b73130;
+}
+
+.topBarInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brandMark {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.brandText {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.navItem {
+  color: rgba(255, 255, 255, 0.92);
+}
+
 .header {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 20px;
+}
+
+.headerInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
   display: flex;
   justify-content: space-between;
   gap: 24px;
   align-items: flex-start;
-  margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
 .eyebrow {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #cb3837;
   font-weight: 700;
 }
 
 .title {
   margin: 0;
-  font-size: 32px;
+  font-size: 34px;
   line-height: 1.1;
+  color: #222;
+  font-weight: 700;
 }
 
 .description {
-  color: var(--muted);
+  color: #666;
+  margin-top: 8px;
+  max-width: 760px;
 }
 
 .actions {
@@ -34,11 +100,32 @@
 
 .indicator {
   font-size: 13px;
-  color: var(--muted);
+  color: #666;
   min-width: 70px;
   text-align: right;
 }
 
 .refreshButton {
   white-space: nowrap;
+  border-color: #cb3837;
+  color: #cb3837;
+  background: #fff;
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: #fff5f5;
+  border-color: #ab2e2d;
+  color: #ab2e2d;
+}
+
+@media (max-width: 640px) {
+  .topBarInner,
+  .headerInner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
 }

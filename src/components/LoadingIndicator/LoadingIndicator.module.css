@@ -2,8 +2,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 10px 0;
-  color: var(--muted);
+  margin: 14px 0;
+  color: #666;
 }
 
 .compact {

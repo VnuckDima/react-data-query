@@ -11,14 +11,18 @@
 
 .name {
   margin: 0;
-  font-size: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .muted {
-  color: var(--muted);
+  color: #666;
   margin: 0;
 }
 
 .description {
   margin: 0 0 12px;
+  color: #444;
+  line-height: 1.5;
 }

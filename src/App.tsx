@@ -123,73 +123,75 @@ export default function App() {
   const isRefreshing = search.isFetching && !search.isLoading;
 
   return (
-    <div className={styles.app}>
+    <div className={styles.page}>
       <Header isBusy={isBusy} onRefresh={handleRefresh} />
 
-      <main className={styles.layout} aria-label={APP_CONFIG.mainLabel}>
-        <Panel
-          as="section"
-          className={styles.searchPanel}
-          ariaLabel={APP_CONFIG.searchSectionLabel}
-        >
-          <SearchForm
-            mode={mode}
-            query={query}
-            onModeChange={handleModeChange}
-            onQueryChange={setQuery}
-            onSubmit={handleSubmit}
-          />
-
-          <SearchStatus
-            submittedQuery={submittedQuery}
-            emptyValue={APP_TEXT.emptyValue}
-            showingResultsFor={APP_TEXT.showingResultsFor}
-            totalText={totalText}
-            isRefreshing={isRefreshing}
-            refreshingLabel={APP_TEXT.refreshingList}
-          />
-
-          {search.isLoading && <LoadingIndicator label={APP_TEXT.loadingResults} />}
-
-          {search.isError && (
-            <StatusMessage tone="error" role="alert">
-              {APP_TEXT.errorPrefix}
-              {search.error.message}
-            </StatusMessage>
-          )}
-
-          {!search.isLoading && !search.isError && (
-            <SearchResults
-              items={items}
-              selectedId={selectedId}
-              onSelect={handleSelectItem}
+      <div className={styles.app}>
+        <main className={styles.layout} aria-label={APP_CONFIG.mainLabel}>
+          <Panel
+            as="section"
+            className={styles.searchPanel}
+            ariaLabel={APP_CONFIG.searchSectionLabel}
+          >
+            <SearchForm
+              mode={mode}
+              query={query}
+              onModeChange={handleModeChange}
+              onQueryChange={setQuery}
+              onSubmit={handleSubmit}
             />
-          )}
 
-          <Pagination
-            page={page}
-            totalPages={totalPages}
-            isDisabled={search.isFetching || isPending}
-            labels={paginationLabels}
-            onPrevious={handlePreviousPage}
-            onNext={handleNextPage}
+            <SearchStatus
+              submittedQuery={submittedQuery}
+              emptyValue={APP_TEXT.emptyValue}
+              showingResultsFor={APP_TEXT.showingResultsFor}
+              totalText={totalText}
+              isRefreshing={isRefreshing}
+              refreshingLabel={APP_TEXT.refreshingList}
+            />
+
+            {search.isLoading && <LoadingIndicator label={APP_TEXT.loadingResults} />}
+
+            {search.isError && (
+              <StatusMessage tone="error" role="alert">
+                {APP_TEXT.errorPrefix}
+                {search.error.message}
+              </StatusMessage>
+            )}
+
+            {!search.isLoading && !search.isError && (
+              <SearchResults
+                items={items}
+                selectedId={selectedId}
+                onSelect={handleSelectItem}
+              />
+            )}
+
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              isDisabled={search.isFetching || isPending}
+              labels={paginationLabels}
+              onPrevious={handlePreviousPage}
+              onNext={handleNextPage}
+            />
+          </Panel>
+
+          <DetailPanel
+            mode={mode}
+            data={detail.data}
+            isLoading={detail.isLoading}
+            isError={detail.isError}
+            error={detail.error instanceof Error ? detail.error : null}
+            onClose={handleClearSelection}
           />
-        </Panel>
+        </main>
 
-        <DetailPanel
-          mode={mode}
-          data={detail.data}
-          isLoading={detail.isLoading}
-          isError={detail.isError}
-          error={detail.error instanceof Error ? detail.error : null}
-          onClose={handleClearSelection}
-        />
-      </main>
-
-      <footer className={styles.footer}>
-        <span>{APP_TEXT.footerSource}</span>
-        <span>{APP_TEXT.footerCache}</span>
-      </footer>
+        <footer className={styles.footer}>
+          <span>{APP_TEXT.footerSource}</span>
+          <span>{APP_TEXT.footerCache}</span>
+        </footer>
+      </div>
     </div>
   );
 }
