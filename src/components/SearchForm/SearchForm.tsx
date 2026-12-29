@@ -1,7 +1,7 @@
 ﻿import { memo } from 'react';
 import type { SearchMode } from '@/shared/types/github';
 import { SEARCH_FORM_TEXT } from '../constants';
-import { Box, Button, Form, Input, Option, Select, Text } from '@/shared/ui';
+import { Button, Form, Input, Option, Select, Text } from '@/shared/ui';
 import styles from './SearchForm.module.css';
 
 interface Props {
