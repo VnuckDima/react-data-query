@@ -1,4 +1,9 @@
-﻿import { createElement, type HTMLAttributes, type LabelHTMLAttributes, type ReactNode } from 'react';
+﻿import {
+  createElement,
+  type HTMLAttributes,
+  type LabelHTMLAttributes,
+  type ReactNode,
+} from 'react';
 
 type TextTag = 'p' | 'span' | 'strong' | 'label' | 'code';
 

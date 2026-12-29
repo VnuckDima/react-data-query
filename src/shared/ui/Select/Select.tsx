@@ -1,4 +1,9 @@
-import { createElement, type OptionHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
+import {
+  createElement,
+  type OptionHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+} from 'react';
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   children?: ReactNode;

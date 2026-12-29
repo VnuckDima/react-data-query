@@ -13,6 +13,12 @@ export function Spinner({ size = 'md', label, className }: Props) {
     .join(' ');
 
   return (
-    <Text as="span" className={classes} role="status" aria-label={label} aria-live="polite" />
+    <Text
+      as="span"
+      className={classes}
+      role="status"
+      aria-label={label}
+      aria-live="polite"
+    />
   );
 }
