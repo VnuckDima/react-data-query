@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import type { SearchMode } from '../types';
+import { STORE_DEFAULTS } from './constants';
 
-interface AppState {
+export interface AppState {
   mode: SearchMode;
   query: string;
   submittedQuery: string;
@@ -9,35 +10,35 @@ interface AppState {
   selectedId: string | null;
   setMode: (mode: SearchMode) => void;
   setQuery: (query: string) => void;
-  submitSearch: () => void;
+  submitSearch: (value?: string) => void;
   setPage: (page: number) => void;
   selectItem: (id: string) => void;
   clearSelection: () => void;
 }
 
+const initialState = {
+  mode: STORE_DEFAULTS.mode,
+  query: STORE_DEFAULTS.query,
+  submittedQuery: STORE_DEFAULTS.query,
+  page: STORE_DEFAULTS.page,
+  selectedId: null as string | null,
+};
+
 export const useAppStore = create<AppState>((set, get) => ({
-  mode: 'repositories',
-  query: 'react',
-  submittedQuery: 'react',
-  page: 1,
-  selectedId: null,
-  setMode: (mode) =>
-    set({
-      mode,
-      page: 1,
-      selectedId: null,
-    }),
+  ...initialState,
+  setMode: (mode) => set({ mode, page: STORE_DEFAULTS.page, selectedId: null }),
   setQuery: (query) => set({ query }),
-  submitSearch: () => {
-    const next = get().query.trim();
+  submitSearch: (value) => {
+    const next = (value ?? get().query).trim();
     if (!next) return;
-    set({
-      submittedQuery: next,
-      page: 1,
-      selectedId: null,
-    });
+    const current = get();
+    if (current.submittedQuery === next && current.page === STORE_DEFAULTS.page) return;
+    set({ submittedQuery: next, page: STORE_DEFAULTS.page, selectedId: null });
   },
   setPage: (page) => set({ page }),
-  selectItem: (id) => set({ selectedId: id }),
+  selectItem: (selectedId) => {
+    if (get().selectedId === selectedId) return;
+    set({ selectedId });
+  },
   clearSelection: () => set({ selectedId: null }),
 }));

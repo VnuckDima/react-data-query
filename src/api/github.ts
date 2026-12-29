@@ -1,19 +1,25 @@
-const BASE_URL = 'https://api.github.com';
+import type {
+  RepoDetail,
+  RepoSearchResponse,
+  UserDetail,
+  UserSearchResponse,
+} from '../types';
+import { API_CONSTANTS, API_ERROR_TEXT } from './constants';
 
 async function request<T>(url: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(url, {
     signal,
     headers: {
-      Accept: 'application/vnd.github+json',
+      Accept: API_CONSTANTS.acceptHeader,
     },
   });
 
   if (!response.ok) {
-    let message = `Request failed (${response.status})`;
+    let message = `${API_CONSTANTS.requestFailed} (${response.status})`;
     try {
       const body = (await response.json()) as { message?: string };
       if (body.message) {
-        message = `${message}: ${body.message}`;
+        message = `${message}${API_ERROR_TEXT.fallbackSeparator}${body.message}`;
       }
     } catch {
       // ignore JSON parse errors for non-JSON error bodies
@@ -31,13 +37,6 @@ export interface SearchParams {
   signal?: AbortSignal;
 }
 
-import type {
-  RepoDetail,
-  RepoSearchResponse,
-  UserDetail,
-  UserSearchResponse,
-} from '../types';
-
 export function searchRepositories({
   query,
   page,
@@ -50,7 +49,7 @@ export function searchRepositories({
     per_page: String(perPage),
   });
   return request<RepoSearchResponse>(
-    `${BASE_URL}/search/repositories?${params.toString()}`,
+    `${API_CONSTANTS.baseUrl}${API_CONSTANTS.repositoriesPath}?${params.toString()}`,
     signal,
   );
 }
@@ -67,7 +66,7 @@ export function searchUsers({
     per_page: String(perPage),
   });
   return request<UserSearchResponse>(
-    `${BASE_URL}/search/users?${params.toString()}`,
+    `${API_CONSTANTS.baseUrl}${API_CONSTANTS.usersPath}?${params.toString()}`,
     signal,
   );
 }
@@ -78,11 +77,14 @@ export function getRepository(
   signal?: AbortSignal,
 ): Promise<RepoDetail> {
   return request<RepoDetail>(
-    `${BASE_URL}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+    `${API_CONSTANTS.baseUrl}${API_CONSTANTS.reposPath}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
     signal,
   );
 }
 
 export function getUser(login: string, signal?: AbortSignal): Promise<UserDetail> {
-  return request<UserDetail>(`${BASE_URL}/users/${encodeURIComponent(login)}`, signal);
+  return request<UserDetail>(
+    `${API_CONSTANTS.baseUrl}${API_CONSTANTS.usersDetailsPath}/${encodeURIComponent(login)}`,
+    signal,
+  );
 }

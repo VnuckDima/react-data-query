@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { useAppStore } from '../store/useAppStore';
 import { renderWithQuery } from './test-utils';
+import { TEST_IDS, TEST_TEXT } from './constants';
 
 const repoSearchResponse = {
   total_count: 2,
@@ -88,9 +89,9 @@ describe('App', () => {
 
     renderWithQuery(<App />);
 
-    expect(screen.getByText('Loading results...')).toBeInTheDocument();
+    expect(screen.getByText(TEST_TEXT.loadingResults)).toBeInTheDocument();
 
-    expect(await screen.findByText('facebook/react')).toBeInTheDocument();
+    expect(await screen.findByText(TEST_IDS.repoFullName)).toBeInTheDocument();
     expect(screen.getByText('remix-run/react-router')).toBeInTheDocument();
   });
 
@@ -100,15 +101,15 @@ describe('App', () => {
       vi.fn(async () => ({
         ok: false,
         status: 403,
-        json: async () => ({ message: 'API rate limit exceeded' }),
+        json: async () => ({ message: TEST_TEXT.rateLimitMessage }),
       })) as unknown as typeof fetch,
     );
 
     renderWithQuery(<App />);
 
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Failed to load results');
-    expect(alert).toHaveTextContent('API rate limit exceeded');
+    expect(alert).toHaveTextContent(TEST_TEXT.errorAlert);
+    expect(alert).toHaveTextContent(TEST_TEXT.rateLimitMessage);
   });
 
   it('opens detail and reuses cached detail without a new request', async () => {
@@ -121,7 +122,7 @@ describe('App', () => {
     const item = await screen.findByRole('button', { name: /facebook\/react/i });
     await user.click(item);
 
-    expect(await screen.findByText('Forks')).toBeInTheDocument();
+    expect(await screen.findByText(TEST_TEXT.forks)).toBeInTheDocument();
     expect(screen.getByText('47000')).toBeInTheDocument();
 
     const detailCallsAfterFirstOpen = fetchMock.mock.calls.filter((call) =>
@@ -129,17 +130,16 @@ describe('App', () => {
     ).length;
     expect(detailCallsAfterFirstOpen).toBe(1);
 
-    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: TEST_TEXT.closeButton }));
     await user.click(screen.getByRole('button', { name: /facebook\/react/i }));
 
-    expect(await screen.findByText('Forks')).toBeInTheDocument();
+    expect(await screen.findByText(TEST_TEXT.forks)).toBeInTheDocument();
 
     const detailCallsAfterReopen = fetchMock.mock.calls.filter((call) =>
       String(call[0]).includes('/repos/facebook/react'),
     ).length;
     expect(detailCallsAfterReopen).toBe(1);
 
-    // cache entry exists
     const cached = queryClient.getQueryData([
       'github',
       'detail',
@@ -156,10 +156,10 @@ describe('App', () => {
     const user = userEvent.setup();
     renderWithQuery(<App />);
 
-    await screen.findByText('facebook/react');
+    await screen.findByText(TEST_IDS.repoFullName);
     const callsBefore = fetchMock.mock.calls.length;
 
-    await user.click(screen.getByRole('button', { name: 'Refresh data' }));
+    await user.click(screen.getByRole('button', { name: TEST_TEXT.refreshButton }));
 
     await waitFor(() => {
       expect(fetchMock.mock.calls.length).toBeGreaterThan(callsBefore);

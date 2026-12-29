@@ -1,0 +1,13 @@
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #e5e7eb;
+  flex-shrink: 0;
+}
+
+.small {
+  width: 36px;
+  height: 36px;
+}

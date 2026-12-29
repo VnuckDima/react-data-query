@@ -1,17 +1,24 @@
-import { useMemo } from 'react';
-import { useQueryClient, useIsFetching } from '@tanstack/react-query';
-import { useAppStore } from './store/useAppStore';
-import { useSearchQuery, PER_PAGE } from './hooks/useSearchQuery';
+import { useEffect, useMemo } from 'react';
+import { useIsFetching, useQueryClient } from '@tanstack/react-query';
+import { DetailPanel } from './components/DetailPanel/DetailPanel';
+import { Header } from './components/Header/Header';
+import { Panel } from './components/Panel/Panel';
+import { Pagination } from './components/Pagination';
+import { SearchForm } from './components/SearchForm/SearchForm';
+import { SearchResults } from './components/SearchResults/SearchResults';
+import { SearchStatus } from './components/SearchStatus';
+import { StatusMessage } from './components/StatusMessage/StatusMessage';
+import { APP_TEXT, MAX_GITHUB_RESULTS, PER_PAGE, SEARCH_DEBOUNCE_MS } from './constants';
+import { useDebounce } from './hooks/useDebounce';
 import { useDetailQuery } from './hooks/useDetailQuery';
-import { SearchResults } from './components/SearchResults';
-import { DetailPanel } from './components/DetailPanel';
-import { CACHE_TTL_MS } from './queryClient';
-
-const MAX_GITHUB_RESULTS = 1000;
+import { useSearchQuery } from './hooks/useSearchQuery';
+import { useAppStore } from './store/useAppStore';
+import { githubKeys } from './api/queryKeys';
+import styles from './App.module.css';
 
 export default function App() {
   const queryClient = useQueryClient();
-  const isFetching = useIsFetching({ queryKey: ['github'] });
+  const isFetching = useIsFetching({ queryKey: githubKeys.all });
 
   const mode = useAppStore((s) => s.mode);
   const query = useAppStore((s) => s.query);
@@ -25,128 +32,80 @@ export default function App() {
   const selectItem = useAppStore((s) => s.selectItem);
   const clearSelection = useAppStore((s) => s.clearSelection);
 
+  const debouncedQuery = useDebounce(query, SEARCH_DEBOUNCE_MS);
+
+  useEffect(() => {
+    submitSearch(debouncedQuery);
+  }, [debouncedQuery, submitSearch]);
+
   const search = useSearchQuery(mode, submittedQuery, page);
   const detail = useDetailQuery(mode, selectedId);
 
   const totalCount = search.data?.total_count ?? 0;
-  const cappedTotal = Math.min(totalCount, MAX_GITHUB_RESULTS);
-  const totalPages = Math.max(1, Math.ceil(cappedTotal / PER_PAGE));
-
+  const totalPages = Math.max(
+    1,
+    Math.ceil(Math.min(totalCount, MAX_GITHUB_RESULTS) / PER_PAGE),
+  );
   const items = useMemo(() => search.data?.items ?? [], [search.data]);
 
   const handleRefresh = () => {
-    void queryClient.invalidateQueries({ queryKey: ['github'] });
+    void queryClient.invalidateQueries({ queryKey: githubKeys.all });
   };
 
+  const totalText = search.data
+    ? `${APP_TEXT.totalSeparator}${totalCount.toLocaleString()}${APP_TEXT.totalSuffix}`
+    : '';
+
   return (
-    <div className="app">
-      <header className="header">
-        <div>
-          <p className="eyebrow">TanStack Query + Zustand</p>
-          <h1>GitHub Explorer</h1>
-          <p className="muted">
-            Search GitHub repositories or users. Data is cached for{' '}
-            {Math.round(CACHE_TTL_MS / 1000)}s (configurable via{' '}
-            <code>VITE_CACHE_TTL_MS</code>).
-          </p>
-        </div>
-        <div className="header-actions">
-          <span className="fetch-indicator" aria-live="polite">
-            {isFetching > 0 ? 'Updating...' : 'Idle'}
-          </span>
-          <button
-            type="button"
-            className="refresh"
-            onClick={handleRefresh}
-            aria-label="Refresh data"
-          >
-            Refresh
-          </button>
-        </div>
-      </header>
+    <div className={styles.app}>
+      <Header isBusy={isFetching > 0} onRefresh={handleRefresh} />
 
-      <main className="layout">
-        <section className="panel search-panel">
-          <form
-            className="search-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              submitSearch();
-            }}
-          >
-            <label className="field">
-              <span>Mode</span>
-              <select
-                value={mode}
-                onChange={(e) => setMode(e.target.value as 'repositories' | 'users')}
-                aria-label="Search mode"
-              >
-                <option value="repositories">Repositories</option>
-                <option value="users">Users</option>
-              </select>
-            </label>
+      <main className={styles.layout}>
+        <Panel as="section" className={styles.searchPanel}>
+          <SearchForm
+            mode={mode}
+            query={query}
+            onModeChange={setMode}
+            onQueryChange={setQuery}
+            onSubmit={() => submitSearch(query)}
+          />
 
-            <label className="field grow">
-              <span>Search</span>
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={
-                  mode === 'repositories'
-                    ? 'e.g. react, tanstack'
-                    : 'e.g. gaearon, torvalds'
-                }
-                aria-label="Search query"
-              />
-            </label>
+          <SearchStatus
+            submittedQuery={submittedQuery}
+            emptyValue={APP_TEXT.emptyValue}
+            showingResultsFor={APP_TEXT.showingResultsFor}
+            totalText={totalText}
+            isRefreshing={search.isFetching && !search.isLoading}
+            refreshingLabel={APP_TEXT.refreshingList}
+          />
 
-            <button type="submit" className="primary">
-              Search
-            </button>
-          </form>
-
-          <div className="status-row">
-            <p className="muted">
-              Showing results for <strong>{submittedQuery || '—'}</strong>
-              {search.data ? ` · ${totalCount.toLocaleString()} total` : ''}
-            </p>
-            {search.isFetching && !search.isLoading && (
-              <span className="status subtle">Refreshing list...</span>
-            )}
-          </div>
-
-          {search.isLoading && <p className="status">Loading results...</p>}
+          {search.isLoading && <StatusMessage>{APP_TEXT.loadingResults}</StatusMessage>}
 
           {search.isError && (
-            <p className="status error" role="alert">
-              Failed to load results: {search.error.message}
-            </p>
+            <StatusMessage tone="error" role="alert">
+              {APP_TEXT.errorPrefix}
+              {search.error.message}
+            </StatusMessage>
           )}
 
           {!search.isLoading && !search.isError && (
             <SearchResults items={items} selectedId={selectedId} onSelect={selectItem} />
           )}
 
-          <div className="pagination">
-            <button
-              type="button"
-              onClick={() => setPage(page - 1)}
-              disabled={page <= 1 || search.isFetching}
-            >
-              Previous
-            </button>
-            <span className="page-info">
-              Page {page} of {totalPages}
-            </span>
-            <button
-              type="button"
-              onClick={() => setPage(page + 1)}
-              disabled={page >= totalPages || search.isFetching}
-            >
-              Next
-            </button>
-          </div>
-        </section>
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            isDisabled={search.isFetching}
+            labels={{
+              previous: APP_TEXT.previous,
+              next: APP_TEXT.next,
+              page: APP_TEXT.page,
+              of: APP_TEXT.of,
+            }}
+            onPrevious={() => setPage(page - 1)}
+            onNext={() => setPage(page + 1)}
+          />
+        </Panel>
 
         <DetailPanel
           mode={mode}
@@ -158,11 +117,9 @@ export default function App() {
         />
       </main>
 
-      <footer className="footer muted">
-        <span>GitHub REST API (unauthenticated).</span>
-        <span>
-          Cache: staleTime={CACHE_TTL_MS}ms, gcTime={CACHE_TTL_MS * 5}ms.
-        </span>
+      <footer className={styles.footer}>
+        <span>{APP_TEXT.footerSource}</span>
+        <span>{APP_TEXT.footerCache}</span>
       </footer>
     </div>
   );

@@ -3,11 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './queryClient';
 import App from './App';
+import { APP_CONFIG } from './constants';
 import './index.css';
 
-const rootElement = document.getElementById('root');
+const rootElement = document.getElementById(APP_CONFIG.rootElementId);
 if (!rootElement) {
-  throw new Error('Root element not found');
+  throw new Error(APP_CONFIG.rootElementError);
 }
 
 createRoot(rootElement).render(

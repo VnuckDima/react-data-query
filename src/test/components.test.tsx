@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { SearchResults } from '../components/SearchResults';
-import { DetailPanel } from '../components/DetailPanel';
+import { SearchResults } from '../components/SearchResults/SearchResults';
+import { DetailPanel } from '../components/DetailPanel/DetailPanel';
 
 describe('SearchResults', () => {
   it('renders empty state', () => {
